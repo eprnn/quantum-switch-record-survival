@@ -1,0 +1,45 @@
+\par\addvspace{\medskipamount}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.94\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.91\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.15\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Claim} &
+  \textbf{Evidence} &
+  \textbf{Assumptions and scope} \\
+\midrule
+Dryad \texttt{F0}/\texttt{F2} DRF \& RC ceilings (Table 2, App. A.1) &
+  Certified retrospective calculation on published conditional data &
+  Published tables lack per-setting start counts. \texttt{F2} is a sensitivity box with unknown joint coverage. The bounds concern conditional compatibility only \\
+\addlinespace[.3em]
+Balanced terminal boundary \(\eta_2 = 2/(1+\sqrt{2})\) \& \(2/3\) floor (Theorem 1) &
+  Analytic derivation, Lean 4.24 checks and an exact \(\mathbb{Q}(\sqrt{2})\) converse certificate &
+  Fixed computational-basis Alice operations and measurement-time Charlie abort without a pre-setting flag. Sharp for lossless Bob. \(2/3\) is a constructive floor \\
+\addlinespace[.3em]
+Imperfect-Bob terminal boundary (\(h_*=1\) for \(B\le 1/\sqrt{2}\); \(2B/[B(2+\sqrt{2})-1]\) above) &
+  Supplementary proof of a sharp boundary for clean balanced terminal schedules &
+  Clean visibility, balanced core and independent Bob retention \(B\). For \(B<1\), a separate Lean module checks the path inequality and the compatible construction is analytic \\
+\addlinespace[.3em]
+Matched clean caps \texttt{1102/1301} and \texttt{152/351}, and the other caps in Table 3 &
+  Exact switch primal--dual certificates, a shared score and an independent exact check for the matched pair. See Table 3 for the other caps &
+  Fixed rational geometries (swapped \(v=2/5\), original-axis slopes \(\pm 2/5\)), perfect upstream transmission and persistent records that preserve interference in the matched central sector \\
+\addlinespace[.3em]
+Four noisy record policies at \(v=1/5\), shared score and two designs at \(v=3/11\) (App. A.2) &
+  Exact linear-program optima saturate the same supporting inequality in all three designs &
+  Fixed noisy reporting laws. The odds relation follows from tightness at these optima \\
+\addlinespace[.3em]
+Finite-sample bound of 45,563 starts for one noise box (Appendix B) &
+  Sufficient bound certified by exact vertex evaluation and outward-rounded intervals &
+  Fresh settings independent of history and the pre-setting state, conditional full-record DRF null and specified convex noise box \\
+\addlinespace[.3em]
+Physical realization of coherent persistent Alice records &
+  \textbf{Open experimental requirement} &
+  Requires causally sealed labs, storage that survives carrier loss and preserves coherence in the prescribed interfering sectors, and local failure reporting \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\small\raggedright\noindent
+\textbf{Table 5.} Evidence and scope for the main claims, from analytic proofs and exact certificates to retrospective analyses, finite-sample bounds and open experimental requirements.\par}
+\end{minipage}
+\par\addvspace{\medskipamount}

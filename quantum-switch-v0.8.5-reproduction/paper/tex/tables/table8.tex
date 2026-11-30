@@ -1,0 +1,28 @@
+\par\addvspace{\medskipamount}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.10in}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Protocol \& Noise Box} &
+  Swapped \(v = 1/5\), Charlie \(X\) (\(V \in [49/50, 1]\), \(e_i \le 1\%\), \(d_i \le 0.1\%\), \(A_i=B=19/20\), \(C=3/5\)) \\
+\addlinespace
+\textbf{Inverse Betting Fraction \(g\)} &
+  \texttt{18} (betting fraction \texttt{1/18}) \\
+\addlinespace
+\textbf{Worst-Case \(\mathbb{E}[W]\)} &
+  \(\displaystyle\frac{\texttt{158735988192593}}{\texttt{20800000000000000}}\) \(\bigl(\approx 0.007631538\bigr)\) \\
+\addlinespace
+\textbf{Exact Worst Inverse Moment \(r\)} &
+  \(\displaystyle\frac{\texttt{98785021926684909}}{\texttt{98800000000000000}}\) \(\bigl(\approx 0.999848400\bigr)\) \\
+\addlinespace
+\textbf{Certified Starts \(N\) (\(\ge 90\%\) power, \(\le 1\%\) false-positive probability)} &
+  \textbf{45,563} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\small\raggedright\noindent
+\textbf{Table B1.} Certified number of starts for the finite-sample test over the specified noise box. Exact rational evaluation and outward-rounded interval arithmetic cover all 48 distinct box corners. The worst corner has isotropic depolarization at \(V = 49/50\) with maximal flips and accidental reports. The resulting enclosures give \(100 r^{45562} \in [0.1000035544\ldots, 0.1000035544\ldots] > 0.1\) and \(100 r^{45563} \in [0.0999883938\ldots, 0.0999883938\ldots] < 0.1\).\par}
+\end{minipage}
+\par\addvspace{\medskipamount}

@@ -1,0 +1,53 @@
+\par\addvspace{\medskipamount}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.26in}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{1.16in}@{}}
+\toprule
+\textbf{Model \& Fit} &
+  \textbf{Exact Rational Optimum \(\eta^*\)} &
+  \textbf{12-Digit Decimal} \\
+\midrule
+\texttt{DRF Global F0} &
+  \(\displaystyle\frac{\texttt{925875000862034769389437297722930}}{\texttt{997253641404024768491105020946573}}\) &
+  \texttt{0.928424788260} \\
+\addlinespace
+\texttt{DRF Local F0} &
+  \(\displaystyle\frac{\texttt{109719061415556383445549311152295583745555086891}}{\texttt{124684385988859223837334482779248772074943191913}}\) &
+  \texttt{0.879974349197} \\
+\addlinespace
+\texttt{DRF Global F2} &
+  \(\displaystyle\frac{\texttt{2500000}}{\texttt{2605559}}\) &
+  \texttt{0.959487004516} \\
+\addlinespace
+\texttt{DRF Local F2} &
+  \(\displaystyle\frac{\texttt{500000000000}}{\texttt{536331365961}}\) &
+  \texttt{0.932259479369} \\
+\addlinespace
+\texttt{RC Global F0} &
+  \(\displaystyle\frac{\texttt{2499890000320020600039}}{\texttt{2583294478396833752270}}\) &
+  \texttt{0.967713909980} \\
+\addlinespace
+\texttt{RC Local F0} &
+  \(\displaystyle\frac{\texttt{131571710606843004200652609}}{\texttt{138910172677476280678031840}}\) &
+  \texttt{0.947171168755} \\
+\addlinespace
+\texttt{RC Global F2} &
+  \(\displaystyle\frac{\texttt{500000}}{\texttt{501203}}\) &
+  \texttt{0.997599774941} \\
+\addlinespace
+\texttt{RC Local F2} &
+  \(\displaystyle\frac{\texttt{500000}}{\texttt{502139}}\) &
+  \texttt{0.995740223325} \\
+\addlinespace
+Ideal original VBC (\texttt{RC Global} \& \texttt{RC Local}) &
+  \texttt{1} &
+  \texttt{1.000000000000} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\small\raggedright\noindent
+\textbf{Table A1.} Exact rational primal--dual optima for all eight Dryad Fig. 4 conditional-fit linear programs (\texttt{F0} normalized central estimates; \texttt{F2} adversary-favorable coordinatewise \(\pm 2\sigma\) sensitivity maxima). The ideal RC row is a separate exact calculation.\par}
+\end{minipage}
+\par\addvspace{\medskipamount}

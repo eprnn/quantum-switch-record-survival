@@ -1,0 +1,33 @@
+\par\addvspace{\medskipamount}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{1.50in}>{\centering\arraybackslash}p{1.10in}@{}}
+\toprule
+\textbf{Alice records on a reported Charlie abort} &
+  \textbf{Maximum compatible true \(C^*\)} &
+  \textbf{At true \(C=3/5\)} \\
+\midrule
+Keep both (\texttt{full}) &
+  31.6133\% &
+  Excluded \\
+Hide Alice 1 only &
+  84.1840\% &
+  Compatible \\
+Hide Alice 2 only &
+  84.1840\% &
+  Compatible \\
+Hide both (\texttt{drop-both}) &
+  91.0580\% &
+  Compatible \\
+Hide both on all starts (control) &
+  \(1\) (100\%) &
+  Compatible \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\small\raggedright\noindent
+\textbf{Table 4.} Maximum compatible genuine Charlie retention \(C^*\) under different Alice reporting policies for the same noisy design, \(v = 1/5\), \(V = 49/50\), \(A_1 = A_2 = B = 19/20\), \(f = 1/100\) and \(d = 1/1000\). The reproduction package checks rows 1--4. Row 5 is a separate control. At true \(C = 3/5\), the full record excludes DRF and each of the three coarser records admits a full latent DRF completion. Appendix A.3 gives exact fractions.\par}
+\end{minipage}
+\par\addvspace{\medskipamount}

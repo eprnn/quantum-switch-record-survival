@@ -1,0 +1,62 @@
+\par\addvspace{\medskipamount}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{.77in}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{.84in}>{\raggedleft\arraybackslash}p{.77in}>{\centering\arraybackslash}p{.81in}@{}}
+\toprule
+\textbf{Clean Rational Design (\(A_1 = A_2 = 1\), \(V = 1\))} &
+  \textbf{Bob\newline Retention\newline \(B\)} &
+  \textbf{Record Policy on Charlie Miss} &
+  \textbf{Exact Cap (per start)} &
+  \textbf{Decimal} &
+  \textbf{At \(C = 60\%\)} \\
+\midrule
+Swapped (\(v = 2/5\), single Charlie \(X\)) &
+  \(19/20\) &
+  Terminal (Alice erased, Bob trit kept) &
+  \textbf{1102/1301} &
+  \textbf{84.7041\%} &
+  Compatible \\
+\addlinespace[.3em]
+Swapped (\(v = 2/5\), single Charlie \(X\)) &
+  \(19/20\) &
+  Full persistent (both Alices + Bob trit kept) &
+  \textbf{152/351} &
+  \textbf{43.3048\%} &
+  Excluded \\
+\addlinespace[.3em]
+Swapped (\(v = 2/5\), single Charlie \(X\)) &
+  \(1\) &
+  Terminal (Alice erased, Bob bit kept) &
+  \texttt{29/35} &
+  \texttt{82.8571\%} &
+  Compatible \\
+\addlinespace[.3em]
+Swapped (\(v = 2/5\), single Charlie \(X\)) &
+  \(1\) &
+  Full persistent (both Alices + Bob bit kept) &
+  \texttt{2/5} &
+  \texttt{40.0000\%} &
+  Excluded \\
+\addlinespace[.3em]
+Rational original-axis (\(B \in \{Z, X\}\), Charlie slopes \(\pm 2/5\)) &
+  \(19/20\) &
+  Full persistent (both Alices + Bob trit kept) &
+  \texttt{551/721} &
+  \texttt{76.4216\%} &
+  Compatible \\
+\addlinespace[.3em]
+Rational original-axis (\(B \in \{Z, X\}\), Charlie slopes \(\pm 2/5\)) &
+  \(1\) &
+  Full persistent (both Alices + Bob bit kept) &
+  \texttt{29/41} &
+  \texttt{70.7317\%} &
+  Compatible \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\small\raggedright\noindent
+\textbf{Table 3.} Compatibility caps on common declared starts with perfect upstream transmission, so \(C=h\). For the swapped design at \(v=2/5\) and \(B=19/20\), the package checks exact switch primal--dual certificates. At \(B=1\), its Bell verifier checks the terminal cap relation and the Bell certificate for the full-record reduction with \(Z\) always recorded. The two rational original-axis switch caps are separate exact calculations (Section~\ref{sec:6.1} and the claim map). They use Bob slopes \(0,1\) and Charlie slopes \(\pm2/5\). Table 2 uses the irrational VBC axes.\par}
+\end{minipage}
+\par\addvspace{\medskipamount}

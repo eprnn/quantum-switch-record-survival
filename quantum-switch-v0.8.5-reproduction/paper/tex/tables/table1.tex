@@ -1,0 +1,73 @@
+\par\addvspace{\medskipamount}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{.95in}>{\raggedright\arraybackslash}p{.94in}>{\raggedleft\arraybackslash}p{1.08in}@{}}
+\toprule
+\textbf{Result} &
+  \textbf{Model} &
+  \textbf{Bob retention \(B\)} &
+  \textbf{Alice records on Charlie miss} &
+  \textbf{Per-start value} \\
+\midrule
+Sharp terminal boundary, lossless Bob &
+  All finite balanced 3D binary projective schedules &
+  \(1\) &
+  None &
+  \begin{tabular}[t]{@{}r@{}}\(2/(1+\sqrt{2})\)\\\(\approx 82.8427\%\)\end{tabular} \\
+\addlinespace[.3em]
+Constructive compatibility floor &
+  Arbitrary control--Bob states and finite POVMs with \S{}3.2 identities &
+  Full report; local channels allowed &
+  None &
+  \(2/3\) (floor) \\
+\addlinespace[.3em]
+Sharp terminal boundary, imperfect Bob &
+  Same clean balanced projective class &
+  \(19/20\) &
+  None &
+  \begin{tabular}[t]{@{}r@{}}\(38/(18+19\sqrt{2})\)\\\(\approx 84.6890\%\)\end{tabular} \\
+\addlinespace[.3em]
+Matched clean terminal cap &
+  Fixed swapped \(v=2/5\), Charlie \(X\) &
+  \(19/20\) &
+  None &
+  \begin{tabular}[t]{@{}r@{}}\(1102/1301\)\\\(\approx 84.7041\%\)\end{tabular} \\
+\addlinespace[.3em]
+Matched clean persistent cap &
+  Same fixed clean design &
+  \(19/20\) &
+  Both &
+  \begin{tabular}[t]{@{}r@{}}\(152/351\)\\\(\approx 43.3048\%\)\end{tabular} \\
+\addlinespace[.3em]
+Clean original-axis persistent cap &
+  Fixed rational original axis, slopes \(\pm2/5\) &
+  \(19/20\) &
+  Both &
+  \begin{tabular}[t]{@{}r@{}}\(551/721\)\\\(\approx 76.4216\%\)\end{tabular} \\
+\addlinespace[.3em]
+Matched noisy full-record cap &
+  Fixed noisy swapped \(v=1/5\), Charlie \(X\) &
+  \(19/20\) &
+  Both &
+  \(31.6133\%\) \\
+\addlinespace[.3em]
+Matched noisy single-deletion cap &
+  Same fixed noisy design &
+  \(19/20\) &
+  One &
+  \(84.1840\%\) \\
+\addlinespace[.3em]
+Matched noisy double-deletion cap &
+  Same fixed noisy design &
+  \(19/20\) &
+  None &
+  \(91.0580\%\) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\small\raggedright\noindent
+\textbf{Table 1.} Thresholds per declared start. Charlie's abort is an ordinary measurement-time outcome, and every Bob report is retained. The clean caps use \(V=1\) and \(C=h\) at the specified designs. The noisy rows use genuine Charlie retention \(C\), independent local Alice retentions \(A_1=A_2=19/20\), \(V=49/50\), \(f=1\%\) and \(d=0.1\%\). Appendix A.3 gives exact fractions. Section~\ref{sec:6.1} and the claim map describe the separate proofs of the constructive floor and the imperfect-Bob boundary and the separate exact calculation of the original-axis cap.\par}
+\end{minipage}
+\par\addvspace{\medskipamount}

@@ -1,0 +1,546 @@
+% LaTeX source for the quantum-switch manuscript, preprint.
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,textwidth=170mm,top=23mm,bottom=24mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx,graphicx}
+\usepackage[section]{placeins}
+\usepackage[hidelinks,bookmarksnumbered=true,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={What Can a Missed Quantum-Switch Trial Tell Us?},pdfauthor={Erno Pirinen},pdfsubject={Record Survival, Sharp Detection Boundaries, and Exact Loss Accounting}}
+\urlstyle{same}
+\newcommand{\tightlist}{\setlength{\itemsep}{1.8pt}\setlength{\parskip}{0pt}}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.82}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.72}
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\setlength{\intextsep}{11pt plus 3pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\renewcommand{\theequation}{\arabic{equation}}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries What Can a Missed Quantum-Switch Trial Tell Us?\par}
+  \vspace{5pt}
+  {\large Record Survival, Sharp Detection Boundaries, and Exact Loss Accounting\par}
+  \vspace{13pt}
+  {\large Erno Pirinen\par}
+  \vspace{3pt}
+  {\small 30 November 2026\par}
+\end{center}
+\begin{abstract}
+
+A missed quantum-switch trial can preserve or hide the intermediate records used to test definite causal order, relativistic causality and free interventions (DRF). For a clean balanced computational-Alice switch with single-carrier terminal readout and ordinary measurement-time Charlie aborts, we derive the sharp all-start compatibility boundary over every finite binary projective analyzer schedule. For independent Bob erasure with retention \(B\), the compatible terminal survival is \(h_*(B)=1\) for \(B\le 1/\sqrt{2}\) and \(h_*(B)=2B/[B(2+\sqrt{2})-1]\) above that point. At \(B=1\) it is 82.8427\%. The construction fits both hits and Bob's reports on misses; a single swapped schedule excludes DRF above the boundary. For arbitrary control--Bob states and finite positive operator-valued measures (POVMs) under the same Alice instruments, a separate construction gives the uniform compatibility floor \(2/3\). At a fixed clean swapped design with tilt \(v=2/5\) and Bob retention \(B=19/20\), keeping both Alice records on Charlie misses lowers the exact compatible Charlie retention from \(1102/1301\) (84.7041\%) to \(152/351\) (43.3048\%). At this clean design the lower threshold equals the Bell-local threshold when one control observable is always recorded. Exact optima for the noisy design and two further reporting designs reach a common DRF supporting inequality, yielding additive changes in the threshold odds. Persistent-record results are counterfactual and assume causally isolated labs, local records that survive carrier loss and preserve the coherence required in the matched central sector, and local failure reporting. Published conditional coincidence data constrain acceptance ceilings but lack the per-setting start denominators needed to apply them to an apparatus.
+
+\end{abstract}
+
+\section{Introduction}\label{sec:1}
+
+The quantum switch enables a device-independent test of indefinite causal order by correlating a control qubit with the order in which two intermediate laboratories, Alice 1 (\(A_1\)) and Alice 2 (\(A_2\)), act on a target system, with Charlie (\(C\)) measuring the control in the causal future of both Alices and Bob (\(B\)) spacelike separated from the relevant operations \cite{ref1}. Under \textbf{DRF} (definite causal order, relativistic causality, and free interventions), the joint outcome distribution over all declared starts must decompose as a convex mixture of two definite-order branches (\(A_1 \prec A_2\) and \(A_2 \prec A_1\)), each obeying branchwise no-signalling and earlier-Alice/Bob causal cuts.
+
+The photonic implementations examined here read out the intermediate Alice operations through terminal carrier detection rather than loss-independent local storage. Qu \emph{et al.} \cite{ref7} (Fig. 2 and Dryad Fig. 4 release) implement Alice output paths with terminal detection and publish 16 setting-conditioned probability tables (256 entries with listed photon-counting standard deviations). Richter \emph{et al.} \cite{ref5} (\S{}III Experiment, Fig. 2 on p.~010354-4 and terminal readout on p.~010354-5; Zenodo release) read the target after the switch by checking arrival at Charlie---proposing in \S{}IV Discussion (p.~010354-7) coupling to a locally stored auxiliary probe system as a future design while noting the risk of which-path decoherence---and report selected calibration, singles, and coincidence files. Guo \emph{et al.} \cite{ref6} (Methods and Supplementary Fig. S1) use delayed time-bin decoding and report aggregate transport counts. Treating terminally decoded Alice outcomes as outputs of the intermediate laboratories is a premise of these published photonic switch tests themselves, adopted here as our starting point rather than re-examined. None of these releases supplies an all-setting ledger pairing declared starts with joint acceptances, or demonstrates independent Alice-record retention on heralded carrier-loss trials. Separately, Seabrook \emph{et al.} \cite{ref8} (\S{}I.3.2--I.3.3 Eqs. 3--4, Supplement S.II.2--4, S.III.2.2 Eq. S21 and Fig. S2) analyze passive port-time reflection monitors in a closed-laboratory architecture with an idealized missed-final-reflection fallback conditioned on zero monitor clicks, without evaluating the all-start DRF feasible full-table boundary under independently retained Alice records. Valibouse \emph{et al.} \cite{ref10} demonstrate local readout with a time-delocalized ancilla in a postselected photonic switch. Their experiment reports no all-start loss ledger for two Alice records.
+
+Cao \cite{ref3} and Sarubi et al.~\cite{ref4} (\S{}III.1, Eqs. 43--44) analyze loss in instrumental causal models. In a separate quantum-switch study, Cao \cite{cao-sequential} (preprint v1, \S{}VI, Theorem 4, p.~6) obtains about 99.6\% common detector efficiency for two sequential certifications under his witness and loss model. Here we compare all-start definite-order completions under terminal and persistent Alice-record masks. For the balanced computational-Alice switch with terminal single-carrier readout, we establish a sharp all-start definite-order compatibility boundary over finite binary projective analyzer schedules, and at fixed designs we give exact certificates for how that boundary shifts when intermediate Alice outcomes survive terminal loss.
+
+\textbf{Counting trials.} A declared start is counted before the settings are chosen. Every such trial enters the denominator, including trials with missed detections. The matched reporting-policy comparisons hold the start population fixed. Bob's three possible reports are the bits \(0,1\) and an erasure \(\perp\). In the clean terminal cases, terminal survival equals the probability that Charlie reports a bit. In the noisy reporting model of Section~\ref{sec:4.2}, the threshold is expressed in terms of Charlie's genuine per-start retention \(C\). With accidental-bit probability \(d_C\) on a genuine miss, the probability that Charlie reports any bit is \(C+(1-C)d_C\). To distinguish class-wide bounds from fixed-design results, \hyperlink{tab:1}{Table~1} groups the class boundaries, constructive floor and fixed-design caps by scope.
+
+The matched comparison in Figure~\ref{fig:1} holds the physical design and start population fixed. Only the two Alice reports on Charlie misses change. Section~\ref{sec:3} derives the terminal boundary over an entire schedule class. Section~\ref{sec:4} gives the matched exact caps. Section~\ref{sec:6.2} describes how AI systems were used in the derivations and checks.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{figures/figure-1-record-contrast.pdf}
+\caption{Two Alice record policies on the same clean swapped design, \(v=2/5\), \(B=19/20\), single Charlie \(X\). The filled bars and endpoints admit DRF completions. Reporting is identical on Charlie hits. The bars were plotted programmatically from the two exact caps with AI-assisted plotting code.}
+\label{fig:1}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small\hypertarget{tab:1}{}
+\input{tables/table1}
+\end{table}
+
+\section{Acceptance bounds from published coincidence data}\label{sec:2}
+
+We analyze the conditional coincidence tables from Fig.~4 of Qu \emph{et al.}~\cite{ref7}, using \href{https://datadryad.org/api/v2/versions/448155}{Dryad version 448155}. The reproduction package identifies the exact input files.
+
+\textbf{Exact dataset mapping and normalization.} The deposit contains 16 CSV files {\small\ttfamily Fig4\_\allowbreak input\_\allowbreak settingXXXX\_\allowbreak vs\_\allowbreak probability.\allowbreak csv} indexed by the four binary settings \(x = (x_1, x_2, y, z) \in \{0, 1\}^4\) in left-to-right binary order (zero-based index \(8x_1 + 4x_2 + 2y + z\)). Each file lists all 16 four-bit outcomes \(o = (a_1, a_2, b, c) \in \{0, 1\}^4\) in left-to-right order (\(8a_1 + 4a_2 + 2b + c\)), followed by the rounded conditional probability \(p\) and listed photon-counting standard deviation \(\sigma\), which we treat as exact decimal rationals. For example, file 0010 fixes \(x_1 = x_2 = z = 0, y = 1\), and row 0011 fixes \(a_1 = a_2 = 0, b = c = 1\).
+
+Because published probabilities are rounded, the raw column sums across the 16 files range from \(0.999930\) (setting 1110) to \(1.000090\) (setting 1111). We construct two exact conditional targets:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{F0} (normalized central point estimates):} divide each raw table by its positive sum. The maximum within-table \(L^1\) shift is \(9 \times 10^{-5}\) (at 1111, equal to its raw normalization residual), and the largest single-cell change is \(\approx 2.079\times10^{-5}\) (exact in Appendix~\ref{sec:A.4}) (setting 1100, outcome 1011).
+\item
+  \textbf{\texttt{F2} (entrywise \(\pm 2\sigma\) sensitivity box):} allow any normalized conditional table satisfying \(\max(0, p - 2\sigma) \le p_{x,o} \le \min(1, p + 2\sigma)\) entrywise. Every \texttt{F0} entry lies strictly inside its \texttt{F2} interval. \textbf{Because \texttt{F2} is a coordinatewise box with unknown joint coverage, its optima are adversary-favorable sensitivity maxima, not simultaneous confidence statements.}
+\end{itemize}
+
+\textbf{Reconstructing the causal witness.} From the Dryad tables we evaluate the van der Lugt--Barrett--Chiribella (VBC) causal functional~\cite{ref1,ref7},
+
+\begin{equation}
+\begin{aligned} I &= \frac{1}{8}\sum_{x_1,x_2,z}\!\Bigl[P(b=0, a_2=x_1 \mid x_1 x_2, 0, z) + P(b=1, a_1=x_2 \mid x_1 x_2, 0, z)\Bigr] \\ &\quad + \frac{1}{4}\sum_{y,z} P(b \oplus c = yz \mid 00, y, z),\end{aligned}
+\end{equation}
+
+where sums run over binary settings and each probability sums over unmentioned outcomes. Under DRF, \(I \le 7/4 = 1.75\); the ideal quantum switch with the original irrational VBC axes (\(B_0 = Z\), \(B_1 = X\), \(C_0 = (Z+X)/\sqrt{2}\), \(C_1 = (Z-X)/\sqrt{2}\)) reaches \(I = (6 + \sqrt{2})/4 \approx 1.8536\). From \texttt{F0} we obtain \(I\approx1.808964\). A separate calculation on the unnormalized release gives \(I\approx1.808954\), differing by about \(9.93\times10^{-6}\). Appendix~\ref{sec:A.4} gives the detailed values. Both match the published central value \(1.8090 \pm 0.0024\) (\(24\sigma\) above \(7/4\) under the authors' stated fair-sampling and spacetime scope).
+
+\textbf{Causal polytopes and acceptance models.} On full trials (including abort outcomes in the local model), define \textbf{relaxed causality (RC)} by the three marginal invariances, holding all other settings fixed: \((A_1, A_2, C)\) invariant in \(y\); \(B\) invariant in \((x_1, x_2, z)\); and \((A_1, A_2, B)\) invariant in \(z\). Define \textbf{DRF} as the convex mixture of two definite-order components (\(A_1 \prec A_2\) and \(A_2 \prec A_1\)) with setting-independent mixing weights summing to \(1\), each obeying all RC cuts plus \((A_1, B)\) invariant in \(x_2\) on the \(A_1\)-first branch and \((A_2, B)\) invariant in \(x_1\) on the \(A_2\)-first branch.
+
+\begin{itemize}
+\tightlist
+\item
+  Under \textbf{Global} postselection, the accepted binary table \(r_{x,o}\) is an arbitrary nonnegative subdistribution of the full binary table (\(r_{x,o} \le q_{x,o}\)).
+\item
+  Under \textbf{Local} per-party postselection, each party has a ternary alphabet \(\{0, 1, \perp\}\) and \(r_{x,o}\) equals the all-binary sector of the full ternary table obeying all cuts before conditioning.
+\end{itemize}
+
+Writing \(s_x = \sum_{o \in \{0,1\}^4} r_{x,o}\) for the total accepted mass at setting \(x\), we maximize the minimum per-setting acceptance \(\eta\) subject to \(s_x \ge \eta\) for all \(x\) and to the conditional constraints (\(r_{x,o} = s_x p^{\mathrm{F0}}_{x,o}\) for \texttt{F0}, or scaled interval inequalities for \texttt{F2}). \hyperlink{tab:2}{Table~2} reports the resulting DRF optima; exact rational fractions for all four DRF optima and the four companion RC optima appear in Appendix~\ref{sec:A.1}.
+
+\begin{table}[!htbp]
+\centering\small\hypertarget{tab:2}{}
+\input{tables/table2}
+\end{table}
+
+\textbf{What the published tables establish---and do not establish.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{No per-setting trial counts or all-start denominators are released.} The 16 settings and 256 rows are table entries, not trial counts. Neither the accepted coincidence count per setting nor the count of all pre-setting starts is reported in the article or Dryad deposit. Qu \emph{et al.} report an aggregate entangled-photon-pair coincidence rate of 6,000 \(\mathrm{s}^{-1}\) (p.~3, immediately after Eq. (3) \cite{ref7}), which does not supply either per-setting denominator. Qu \emph{et al.} \cite{ref7} (Discussion, p.~5) estimate a global detection efficiency of about 12\%, and Richter \emph{et al.} \cite{ref5} report a net detection efficiency of about 1\%. These end-to-end estimates use different denominators from the per-setting fractions of declared starts accepted here. (As a separate check, a multinomial estimate from the median of \(p(1-p)/\sigma^2\) by setting suggests approximately 6,161--6,617 effective accepted coincidences per setting and \(\sigma_I \approx 0.002445\)---not released counts or all-start acceptance.) Consequently, \hyperlink{tab:2}{Table~2} establishes \textbf{conditional compatibility ceilings}, cannot measure apparatus efficiency, and \textbf{refutes no experiment}.
+\item
+  \textbf{Alice-to-Charlie abort equivalence in the accepted-table polytope.} Relabeling Alice aborts as ordinary bit 0 while routing their abort flags into Charlie's terminal abort preserves the all-binary accepted subdistribution, every RC cut, and both definite-order branches, making unrestricted per-party local aborts equivalent to terminal-only (Bob/Charlie) aborts in this accepted-table polytope.
+\item
+  \textbf{Setting-dependent vs.~uniform acceptance.} Maximizing \(\min_x s_x\) permits setting-dependent acceptance \(s_x \ge \eta\); imposing uniform acceptance \(s_x = \eta\) is strictly stronger (separate uniform-acceptance calculations modify the two local DRF optima for the empirical tables and reproduce the other optima within certified precision).
+\end{enumerate}
+
+\section{The terminal compatibility boundary}\label{sec:3}
+
+\subsection{The observed table and the sharpness statement}\label{sec:3.1}
+
+Start the target in \(|0\rangle\). Each intervention has Kraus operators \(K_{a_i\mid x_i}=|x_i\rangle\langle a_i|\). Write \(x=(x_1,x_2)\) for the pair of Alice inputs. In order \(J=+1\) the Alice record is \(A_+(x)=(0,x_1)\) and the final target is \(|x_2\rangle\); in order \(J=-1\) they are \(A_-(x)=(x_2,0)\) and \(|x_1\rangle\). At \(x=(0,0)\) the records and final targets agree, leaving the control--Bob joint state intact. At the other inputs the Alice outcomes tag the order and give a product Born contribution in each branch.
+
+A DRF completion assigns every declared start to a nonnegative mixture of the two order branches, with setting-independent branch weights. Both branches obey the RC cuts in Section~\ref{sec:2} and their respective earlier-Alice/Bob cut. Charlie's ordinary measurement-time abort is part of the full table. The terminal reporting map hides both Alice values on that abort and retains Bob's entire report there as well as on Charlie hits. In the clean model at terminal survival \(h\), the observed hit table is \(h\) times the Born law and the observed miss table for a given Bob report is \((1-h)\) times its honest marginal. There is no pre-setting Charlie arrival flag. Independence of loss specifies the honest target throughout this section. The competing DRF tables may use setting-dependent and correlated aborts.
+
+\begin{theorem}\label{thm:terminal}
+For a balanced \(\Phi^+\) control--Bob source and lossless, unprocessed Bob, every finite schedule of binary projective Bob and Charlie analyzers in three Bloch dimensions has a terminal DRF completion at every \(h\le 2/(1+\sqrt{2})\) (\(82.8427\%\)). A single two-Bob, one-Charlie schedule excludes DRF for all higher \(h\). For the same fixed computational-Alice core, arbitrary bipartite control--Bob states and finite Bob and Charlie POVMs with the Born identities in Section~\ref{sec:3.2} have a uniform constructive floor \(h=2/3\). In both results local stochastic postprocessing of Bob, such as setting-dependent thinning, preserves the corresponding completion. The \(2/3\) construction supplies a lower bound on the broader compatibility ceiling.
+\end{theorem}
+
+With independent honest Bob erasure, let \(B\) be the probability of a genuine Bob bit per start, with the trit kept in every observed row. In this clean balanced projective class the exact frontier is
+
+\begin{equation}
+h_*(B)=
+\begin{cases}
+1, & 0\le B\le 1/\sqrt{2},\\
+2B/[B(2+\sqrt{2})-1], & 1/\sqrt{2}<B\le 1.
+\end{cases}
+\end{equation}
+
+Every schedule admits a completion for \(h\le h_*(B)\). For \(h>h_*(B)\) in the physical range, the same swapped \(2\times1\) schedule excludes DRF. At \(B=19/20\) the class value is \(38/(18+19\sqrt{2})\approx84.6890\%\). It ranges over schedules. Figure~\ref{fig:1} and Section~\ref{sec:4.1} hold a different, rational tilted geometry fixed.
+
+\subsection{An explicit two-order completion at two thirds}\label{sec:3.2}
+
+For arbitrary control--Bob state, write \(D_J(b\mid y)\) for the diagonal block's unnormalized Bob law, with mass \(w_J\). Write \(L_J(c\mid z)\) for Charlie's law on the corresponding control label. Off the central input the Born law is \(D_J L_J\) on Alice record \(A_J(x)\). The central joint law \(P_{00}\) has Bob marginal \(D_++D_-\) and a Charlie marginal independent of \(y\). These identities follow from the fixed Alice instruments and POVM completeness. If a block has weight zero, its unnormalized law vanishes.
+
+At Alice input \(00\), assign branch \(J\) hit mass \(P_{00}/3\) and miss mass \(D_J/3\) on its deterministic record. At every other input assign hit mass \(2D_JL_J/3\) and miss mass \(D_{-J}/3\) on that branch record. Its full Bob marginal is \((2D_J+D_{-J})/3\) in either context and its branch weight is \((1+w_J)/3\). The Alice/Charlie marginal is independent of \(y\) by the Born identities and the constant miss mass in each context. The deterministic Alice record is independent of \(z\) and the earlier Alice's bit is always zero, yielding the two remaining cuts that involve Alice and Bob. Summing the branches gives \(2P_{\mathrm{Born}}/3\) on hits and \((D_++D_-)/3\) after masking the miss records. Independent thinning of Charlie hits extends the construction to \(0\le h\le 2/3\), and a stochastic channel on Bob's report at each \(y\) maps the full table and both observed strata together.
+
+\subsection{A signed-graph construction for the balanced class}\label{sec:3.3}
+
+Use signs \(b,c=\pm1\) for bits, with \(+1\) corresponding to bit 0. Reflect the \(Y\) coordinate of one analyzer to absorb the Bell correlation matrix. For Bob and Charlie unit directions \(d_y,e_z\), define \(u_y=d_y\cdot Z\), \(v_z=e_z\cdot Z\) and \(w_{yz}=d_y\cdot e_z\). At \(00\) the conclusive-bit Born law is \((1+bcw_{yz})/4\). Away from \(00\) the contribution on record \(A_J(x)\) is \((1+Jbu_y)(1+Jcv_z)/8\). Bob's honest bit law is unbiased, with erasure mass \(1-B\) when Bob is imperfect.
+
+The missing Charlie rows provide a finite mass allowance. For \(h>0\) write \(\delta=B(1-h)/h\). Build a graph with the signed Bob and Charlie direction labels and give each crossed edge between \(d,e\) length \(1-Bd\cdot e+\delta\). At a signed Bob vertex the desired height is \(Bd\cdot Z\) with tolerance \(\delta\). A feasible potential changes by at most the edge length. Equivalently, the absolute difference of two anchor heights is at most the length of each connecting path plus \(2\delta\). To construct the potential, take the maximum of lower anchor height minus distance to the given vertex, then take the odd part under sign reversal and clip to \([-B,B]\).
+
+Appendix~\ref{sec:C} shows both directions of this reduction. For necessity, the earlier-Alice cuts bound the order-weighted Bob hit moment using the two off-center tags. The unobserved Bob bit mass on Charlie misses confines its variation across Charlie settings. Relativistic causality then relates that moment to the order-weighted Charlie hit moment by the signed edge bounds. For sufficiency, the potential supplies a nonnegative split of the central Born cells across the two orders. Assigning the remaining Bob marginal mass to terminal misses makes the full-table cuts hold and reproduces every Bob bit and abort on those misses.
+
+A path of \(2m\) edges between Bob anchors at angle \(\alpha\) permits height difference at most \(2B\sin(\alpha/2)\). Its cost is at least \(2m[1-B\cos(\alpha/(2m))+\delta]\). The spherical triangle inequality and equalization of the edge angles give this bound. The maximum of \(\sin(\alpha/2)+m\cos(\alpha/(2m))\) is \((m+1)\cos(\pi/[2(m+1)])\). Thus with \(n=m+1\) the path conditions are satisfied for every schedule if
+
+\begin{equation}
+h\left[1+\cos\frac{\pi}{2n}-\frac{1-1/n}{B}\right]\le 1
+\qquad (n\ge 2,\ B>0).
+\end{equation}
+
+The bracket is largest at \(n=2\) throughout \(0<B\le1\). At \(n=2\) an equally spaced planar path saturates the geometric bound. It uses Bob \((X+Z)/\sqrt{2}\) and \((X-Z)/\sqrt{2}\) with one Charlie \(X\) setting. The second Bob axis differs by bit relabelling from \((Z-X)/\sqrt{2}\) in the swapped VBC geometry \cite{ref1}. This path forces \(h[B(2+\sqrt{2})-1]\le 2B\). On the plateau the physical bound \(h\le1\) is at least as strong. At \(B=0\) the zero potentials give a completion, and at \(h=0\) an all-miss table suffices. These are the equality and endpoint cases in Figure~\ref{fig:2}.
+
+At lossless Bob the upper bound also holds under the relaxed all-binary acceptance problem in which a competitor may set acceptance separately at each setting. The direct proof in Appendix~\ref{sec:C.3} compares two earlier-Alice tag bounds with a common Charlie moment. It gives \((1+\sqrt{2})\min_{x,y}\lambda_{xy}\le2\) for any setting-wise accepted table \(\lambda_{xy}P_{\mathrm{Born}}\). An exact quadratic-field primal--dual certificate checks this converse independently. The ideal original-axis VBC row of \hyperlink{tab:2}{Table~2} instead concerns that original geometry's all-binary acceptance ceiling, \(3/(2+\sqrt{2})\approx87.8680\%\) for local aborts.
+
+\subsection{Relation to Bell detection thresholds}\label{sec:3.4}
+
+The constant \(2/(1+\sqrt{2})\) also arises in the symmetric detection model for a maximally entangled pair in the Clauser--Horne--Shimony--Holt (CHSH) test \cite{ref9}. For example, give each wing independent click efficiency \(\eta\), assign a fixed \(+1\) on a miss and use the usual maximally entangled CHSH settings with zero single-wing means. The double-click part contributes \(2\sqrt{2}\eta^2\) to CHSH, the one-miss parts average to zero, and the double-miss part contributes \(2(1-\eta)^2\). The local CHSH bound of 2 is exceeded for \(\eta>2/(1+\sqrt{2})\). Here \(h\) counts terminal Charlie survival per declared start and the null includes the switch's Alice records and order cuts. Eberhard's~\cite{eberhard} \(2/3\) Bell threshold uses other states and a different Bell experiment, and Branciard~\cite{branciard} analyzes postselected Bell polytopes in an abort-augmented model. VBC \cite{ref1} supplied the ideal swapped switch geometry and van der Lugt and Ormrod \cite{ref2} extended its Bell-projection method.
+
+The reproduction package verifies the lossless converse for the swapped setting and checks the construction for 12 finite schedules. Optional Lean modules verify the arithmetic, angular bounds, path-potential lemmas, abstract ordered constructions, terminal masking, and closure under local channels on Bob. A further module verifies the path-moment implication for imperfect Bob detection. The reduction from the Born probabilities, the geometric optimization and the full-table existence proof for imperfect Bob detection are analytic.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.87\linewidth]{figures/figure-2-terminal-frontier.pdf}
+\caption{In the clean balanced terminal class, the solid line includes equality. The blue region continues to \(h=0\) below the displayed range. Above the curve a swapped schedule excludes DRF. Both efficiencies refer to declared starts, with Bob's trit reported and no pre-setting Charlie flag. The curve was plotted from the analytic expression for \(h_*(B)\) with AI-assisted plotting code.}
+\label{fig:2}
+\end{figure}
+
+\section{What changes when Alice records survive a miss?}\label{sec:4}
+
+\textbf{Counterfactual physical premise (persistent records and central coherence).} The Qu, Richter and Guo implementations discussed in Section~\ref{sec:1} decode Alice outcomes from terminal carrier detection. The counterfactual record policies below specify local records that survive a downstream Charlie miss. Every retained-record calculation in this section evaluates a \textbf{counterfactual model} resting on three explicit physical premises:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Causal isolation:} both intermediate laboratories (\(A_1, A_2\)) are causally sealed during their interventions.
+\item
+  \textbf{Record survival and coherence in the matched sector:} both Alice records outlive downstream carrier loss. At Alice input \(x_1x_2=00\), the two ideal histories have the same logical record \((0,0)\) and final target \(|0\rangle\) (Section~\ref{sec:3.1}). Storage, write timing and other environment degrees of freedom must preserve the coherence required by the model's visibility \(V\) in this otherwise interfering sector. For pure conditional storage and environment states \(E_+\) and \(E_-\), their overlap \(\langle E_-|E_+\rangle\) multiplies the interference term. An orthogonal timing tag can therefore erase the interference even when both logical records read \((0,0)\). At off-center settings the ideal Alice records legitimately differ between the two orders. Later report noise or masking can hide this distinction from the observer without restoring interference.
+\item
+  \textbf{Local failure reporting under a specified timing model:} any record-storage failure is reported by the instrument making the record under the stipulated reporting law, and Charlie's abort remains an ordinary measurement-time outcome without an early arrival flag.
+\end{enumerate}
+
+Whether physical hardware satisfies these premises is an experimental question outside idealized probability tables.
+
+\subsection{Record policies and geometry in the clean switch}\label{sec:4.1}
+
+To isolate the effect of record survival cleanly on a single fixed physical design, consider the clean balanced swapped rational switch at slope \(v = 2/5\) and Bob retention \(B = 19/20\), with perfect upstream transmission (\(A_1 = A_2 = 1\), \(V = 1\), no bit flips or accidental clicks) on a common population of declared starts. Parameterizing a Bloch direction in the \((Z, X)\) plane by rational slope \(v\) as \(\bigl((1-v^2)/(1+v^2),\, 2v/(1+v^2)\bigr)\), the swapped \(v = 2/5\) design places Bob along \((21Z \pm 20X)/29\) and Charlie along a single \(X\) axis (\(v = 1\)). Because upstream transmission is perfect, true downstream Charlie retention \(C\) equals all-start terminal survival \(h\). Both reporting regimes keep Bob's full ternary outcome (\texttt{0,\ 1,\ \ensuremath{\perp}}) on every start; they differ \textbf{solely} in whether both Alice outcomes are erased or retained when Charlie aborts:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Terminal single-carrier readout} (Alice records erased on Charlie aborts): exact maximum compatible Charlie retention \textbf{\texttt{1102/1301\ \ensuremath{\approx}\ 84.7041\%}}.
+\item
+  \textbf{Full persistent Alice records} (both Alice records retained on every start): exact maximum compatible Charlie retention \textbf{\texttt{152/351\ \ensuremath{\approx}\ 43.3048\%}}.
+\item
+  \textbf{Decrease on the identical design:} \textbf{41.3992 percentage points}, with the exact difference in Appendix~\ref{sec:A.3}.
+\end{itemize}
+
+Figure~\ref{fig:1} shows the matched contrast. For the common four-event inequality derived in Section~\ref{sec:4.2}, define slack as the sum of the right-hand terms minus the left-hand term. Substituting the two observed policies gives the affine slacks
+
+\begin{equation}
+F_{\mathrm{terminal}}(C) = \frac{1102 - 1301 C}{1160}, \qquad F_{\mathrm{full}}(C) = \frac{152 - 351 C}{1160},
+\end{equation}
+
+Each slack vanishes at its exact cap and becomes negative above it. The exact primal certificates reach the caps with the corresponding full latent tables. The verification code checks that thinning the detections under each mask gives a feasible model to cover the interval from zero to its cap. An independent model with binary Alice outcomes reproduces both caps in exact rational arithmetic.
+
+\begin{table}[!htbp]
+\centering\small\hypertarget{tab:3}{}
+\input{tables/table3}
+\end{table}
+
+\textbf{Comparison with a Bell test at the same analyzers.} Consider an ordinary Bell experiment between Bob and a second wing that chooses \(Z\) or \(X\). Bob's axes are still \((21Z\pm20X)/29\), and his retention is \(19/20\). If \(Z\) and \(X\) have the same retention \(C\), the critical retention is \(551/750\) (73.47\%). If \(Z\) is always recorded, the critical \(X\) retention is \(152/351\) (43.30\%). The latter equals the clean full-record switch cap. At the off-center inputs \(01\) and \(10\), the perfect Alice records tag opposite orders. For each Bob setting and report, their masses exhaust Bob's marginal. With one Charlie setting, the branch label and Charlie report can then serve as predetermined \(Z\) and \(X\) responses in a Bell-local model (Appendix~\ref{sec:C.4}). Bell thresholds with unequal efficiencies on the two wings have been studied in Refs.~\cite{ref11,cabello,brunner}. For efficiencies that also depend on the setting, see Ref.~\cite{ref12}. The equal-loss Bell cap exceeds the always-recorded-\(Z\) Bell cap by 30.16 percentage points. The terminal switch permits a further 11.24 points above the equal-loss Bell cap. These differences are specific to the chosen comparison and to survival per declared start.
+
+\textbf{Which thresholds can be compared?} Two distinctions are essential:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Terminal class ceiling vs.~fixed persistent-record design:} Both \(\eta_2 \approx 82.84\%\) (Theorem 1) and \(152/351 \approx 43.30\%\) (\hyperlink{tab:3}{Table~3}) are expressed per declared start, but one is a class threshold for terminal survival at lossless Bob and the other is a fixed-design threshold for true Charlie retention at \(B = 19/20\); the like-for-like same-design comparison is 1102/1301 (84.70\%) versus 152/351 (43.30\%).
+\item
+  \textbf{Interaction of record policy and geometry:} Under terminal single-carrier readout, no finite binary projective schedule falls below \(\eta_2 \approx 82.84\%\) (or \(84.69\%\) at \(B = 19/20\)). Once Alice records are retained, however, \textbf{geometry and noise together decide how low the cap falls}: comparing the supplementary rational original-axis row (551/721) against the swapped row (152/351) at \(B = 19/20\) shifts the full-record cap by \(33.12\) percentage points on analyzer geometry alone. In particular, 152/351 is a single-design threshold, \textbf{not a class minimum}---tilting Bob's axes further toward \(Z\) (smaller slope \(v\)) can lower the clean full-record cap over a finite range of tilts at the direct cost of a shrinking central visibility margin and tighter noise tolerance (Section~\ref{sec:4.2} illustrates this trade-off at \(v = 1/5\) under explicit noise).
+\end{enumerate}
+
+\subsection{Four reporting policies under noise}\label{sec:4.2}
+
+To test whether the record lever survives loss of local Alice records, dephasing, bit flips, and accidental reports---and to isolate the individual contribution of each Alice record---we fix a single noisy swapped design at tilt \(v = 1/5\) (Bob axes \((12Z \pm 5X)/13\), single Charlie \(X\)) with source phase damping \(V = 49/50\), true retentions \(A_1 = A_2 = B = 19/20\), retained-bit flip probability \(f = 1/100\) at each Alice, and fair accidental-bit probability \(d = 1/1000\) conditional on a genuine Bob or Charlie miss. Varying \textbf{only} which Alice records are replaced by a distinct unavailable symbol when Charlie reports an abort (\(\perp\))---while fabricated accidental Charlie bits retain both Alice records, and all starts, settings, and Bob trits remain intact---produces the exact primal--dual caps in \hyperlink{tab:4}{Table~4}.
+
+\begin{table}[!htbp]
+\centering\small\hypertarget{tab:4}{}
+\input{tables/table4}
+\end{table}
+
+\textbf{Canonical four-event DRF inequality and reciprocal-odds additivity.} One inequality for the latent full-record table gives the upper bounds for the first four maps in \hyperlink{tab:4}{Table~4} and both policies in Section~\ref{sec:4.1}. For a single Charlie \(X\) setting, the subscript \((x_1 x_2,y)\) specifies the input and each probability is per declared start at that input. Every normalized latent two-order DRF behavior obeys
+
+\begin{equation}
+\begin{aligned} P_{00,0}(a_1=a_2=b=c=0) &\le P_{00,1}(a_1=a_2=c=0,\, b\in\{0,\perp\}) \\ &\quad + P_{01,1}(a_1=0, b=1) \;+\; P_{10,0}(a_2=0, b=0),\end{aligned}
+\end{equation}
+
+where the final two terms sum over \textbf{all} Charlie outcomes (\(0, 1, \perp\)). \emph{Branch proof:} on the \(A_2\)-first branch, the left event is bounded by \((a_2=0, b=0)\) and transported from \(x_1 x_2 = 00\) to \(10\) by the earlier-Alice cut; on the \(A_1\)-first branch, Bob no-signalling transports \((a_1=a_2=c=0)\) from \(y=0\) to \(y=1\), where \(b\in\{0,\perp\}\) enters the first right-hand term and \(b=1\) is bounded by \((a_1=0, b=1)\) and transported from \(00\) to \(01\) by the earlier-Alice cut.
+
+\textbf{Observable inequalities for the four masks.} Let \(P_D\) denote the observed table formed by hiding the Alice reports in \(D\subseteq\{1,2\}\) on a \textbf{reported} Charlie abort. Write \(\widetilde a_i\) for the visible Alice report and \(m\) for mask-induced unavailability. A visible physical Alice abort is \(\perp_A\), a separate report from \(m\) and from \(0\). Both central terms fix \(c=0\) and are unchanged by the mask, including on accidental Charlie bits. Let \(L\) be the left-hand central term and \(G\) the right-hand central term. Define the visible zero terms \(X_i\) and matching hidden masses \(H_i\) by
+
+\begin{equation}
+\begin{aligned}
+X_1 &= P_{D;01,1}(\widetilde a_1=0,b=1),&
+H_1 &= P_{D;01,1}(\widetilde a_1=m,b=1,c=\perp),\\
+X_2 &= P_{D;10,0}(\widetilde a_2=0,b=0),&
+H_2 &= P_{D;10,0}(\widetilde a_2=m,b=0,c=\perp).
+\end{aligned}
+\end{equation}
+
+The zero terms sum over all reported Charlie outcomes. For an erased Alice, its visible zero term counts only reported Charlie bits. Write \(R_D=G+X_1+X_2\), evaluating the visible terms in the table for that mask. The observable bounds are
+
+\begin{equation}
+\begin{aligned}
+\text{Keep both:}\quad &L\le R_{\varnothing},\\
+\text{Hide Alice 1:}\quad &L\le R_{\{1\}}+H_1,\\
+\text{Hide Alice 2:}\quad &L\le R_{\{2\}}+H_2,\\
+\text{Hide both:}\quad &L\le R_{\{1,2\}}+H_1+H_2.
+\end{aligned}
+\end{equation}
+
+For each erased report, the added mass includes the entire matching Charlie-abort fiber, since any hidden entry there could contribute to the latent zero term. For a retained report the observed zero marginal is used directly and excludes its recorded physical aborts.
+
+In the honest model before masking, adding \(H_i\) also replaces the zero mass lost from \(X_i\). The net increase over the unmasked right-hand side is the probability of \(a_i\in\{1,\perp_A\}\), the matching Bob bit and a reported Charlie abort at the corresponding off-center input. The increases for the two Alices occur at different inputs. The honest Charlie-abort rate is \((1-C)(1-d_C)\). Weighting the two ideal Alice bits by their reported Bob-bit masses gives a net increase \((1-C)t_i\), where
+
+\begin{equation}
+t_i = \frac{1 - d_C}{2}\Bigl[p_-\bigl(1 - A_i(1-f_i)\bigr) + p_+\bigl(1 - A_i f_i\bigr)\Bigr], \qquad p_\pm = \frac{B(1\pm Z) + (1-B)d_B}{2},
+\end{equation}
+
+with \(Z=(1-v^2)/(1+v^2)\).
+
+\textbf{Score coefficients.} Let \(S(C)\) be the unscaled right-hand side minus the left-hand side evaluated on the honest full-record table. The independent Charlie reporting channel makes it affine in genuine retention \(C\). Define \(\alpha=S(0)\) and \(\lambda_{\mathrm{s}}=-S(1)\), so \(S(C)=(1-C)\alpha-C\lambda_{\mathrm{s}}\). The score coefficient \(\lambda_{\mathrm{s}}\) is distinct from the accepted masses \(\lambda_{xy}\) in Section~\ref{sec:3.3}. Put \(X=2v/(1+v^2)\), define \(\beta=(1-B)(1-d_B)\) as Bob's reported abort probability, and set
+
+\begin{equation}
+u_i=A_i(1-f_i),\qquad q_i=A_i[p_-(1-f_i)+p_+f_i].
+\end{equation}
+
+The two off-center terms are \(q_i/2\) and sum over Charlie's whole report. The central difference is \(u_1u_2\beta d_C/2\) at \(C=0\), when a Charlie bit can only be accidental, and \(u_1u_2(\beta-BVX)/2\) at \(C=1\), when the two Bob settings give opposite signs for the \(X\) correlation. Thus
+
+\begin{equation}
+\alpha=\frac{q_1+q_2+u_1u_2\beta d_C}{2},
+\qquad
+\lambda_{\mathrm{s}}=\frac{u_1u_2(BVX-\beta)-q_1-q_2}{2}.
+\end{equation}
+
+For mask \(D\) the corrected observable slack is \(S(C)+(1-C)\sum_{i\in D}t_i\). Its nonnegativity gives \(\lambda_{\mathrm{s}} C\le(1-C)(\alpha+\sum_{i\in D}t_i)\). For the certified designs, \(\lambda_{\mathrm{s}}>0\) and the four caps are below one. Exact reciprocal-loss-odds additivity
+
+\begin{equation}
+e_{\varnothing}+e_{\{1,2\}}=e_{\{1\}}+e_{\{2\}},\qquad e_D:=\frac{C^*_D}{1-C^*_D},
+\end{equation}
+
+follows when the padded inequalities are tight at all four exact optima, giving \(e_D=(\alpha+\sum_{i\in D}t_i)/\lambda_{\mathrm{s}}\). In \hyperlink{tab:4}{Table~4} (\(v=1/5\)), all four exact primals reach the score bound, yielding the same single-deletion odds step of about \(4.860444\) in both directions (exact in Appendix~\ref{sec:A.3}). Appendix~\ref{sec:A.2} gives two further \(v=3/11\) panels with symmetric and asymmetric reporting channels. Their exact linear-programming optima reach the corresponding score bounds. The linear-programming certificates establish tightness at these designs, from which the additive relation follows algebraically.
+
+For this \(v=1/5\) design, Appendix~\ref{sec:B} gives a finite-sample test. At \(45{,}563\) declared starts the false-positive probability is at most \(1\%\) under the specified past-dependent DRF null, and power is at least \(90\%\) throughout the stipulated drifting noise model.
+
+\textbf{What changes when an Alice can miss.} With the identical Alice channels in \hyperlink{tab:4}{Table~4}, the two off-center zero-tag probabilities at fixed Bob setting and report sum to \(19/20\) of that report's marginal. A Bell table needs an outcome for the remaining mass. For a concrete Bell comparison, take Alice 1's trit at input \(01\) as the \(Z\) outcome (bit 0 denotes the positive sign). On \(X\), take Charlie's full trit at \(00\), irrespective of either Alice report. With the same honest loss, bit-flip and accidental-report channels as \hyperlink{tab:4}{Table~4}, the sharp critical \(C\) is \(324841/748841\) (43.38\%). In the switch, the central event also requires both Alice reports to be zero, and the earlier-Alice cuts constrain the off-center records. These additional observations give the 31.61\% full-record cap. Both thresholds refer to the stated reporting models.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/figure-3-score-bound.png}
+\caption{Upper bounds on genuine Charlie retention from the four-event score versus Bob tilt \(v\). Both panels use \(B=A_1=A_2=19/20\), bit-flip probability \(1/100\) at each Alice and accidental-report probability \(1/1000\) for Bob and Charlie. The two single-deletion curves coincide. At \(V=49/50\) the marked values at \(v=1/5\) and \(3/11\) are certified optima; \(V=9/10\) illustrates a second visibility. Above a curve its record mask excludes DRF. At or below it compatibility requires a separate construction. The curves were plotted from the score coefficients with AI-assisted plotting code. Figure~\ref{fig:1} uses the clean \(v=2/5\) design.}
+\label{fig:3}
+\end{figure}
+
+\section{Assumptions and scope}\label{sec:5}
+
+\hyperlink{tab:5}{Table~5} summarizes the evidence for each result and the assumptions needed to apply it.
+
+\begin{table}[!htbp]
+\centering\small\hypertarget{tab:5}{}
+\input{tables/table5}
+\end{table}
+
+The terminal bounds assume that Charlie reports loss at measurement time. An earlier arrival flag would change the observations available on a missed trial. Applying the retained-record bounds to an experiment would also require checking record survival, timing, and coherence in the central input sector.
+
+\section{Methods, reproducibility and disclosure}\label{sec:6}
+
+\subsection{Data and reproducibility}\label{sec:6.1}
+
+From the root of the reproduction package, run \texttt{python3 -I -S -B verify.py}. This offline command checks the published conditional tables, the lossless swapped converse and 12 finite construction examples, the matched clean and noisy switch results, the two additional \(v=3/11\) designs, the ordinary Bell comparisons, and the finite-sample bound. The accompanying claim map identifies the evidence for each result, including supplementary calculations and the limits of the default checks. The retrospective analysis uses the data of Qu \emph{et al.}~\cite{ref7}.
+
+Sections~\ref{sec:3} and~\ref{sec:4} and Appendices~\ref{sec:B} and~\ref{sec:C} give the analytic arguments. Optional Lean checks cover the ordered constructions, terminal masking, local channels on Bob, and the stated path inequalities. The package specifies the Lean and Mathlib versions. The physical assumptions linking these models to an apparatus require experimental verification.
+
+\subsection{AI Use Disclosure}\label{sec:6.2}
+
+Erno Pirinen directed the research, built the workflow, and requested independent checks of the proposed results. AI systems developed the formal derivations, performed the computations, drafted the manuscript, and cross-checked the results. Their roles and the means of verification are described below.
+
+GPT-6.2 Astra derived the missing-record score, constructed exact rational certificates, checked the mapping from the Dryad tables, and integrated the Bell comparisons. Claude Opus 5.5 independently reproduced the conditional fits, checked the Born-law reduction and Lean results, and verified the two matched thresholds and the clean and noisy Bell comparisons. Claude Fable 5.2 framed the record-survival question, reviewed the balanced-class proof and apparatus assumptions, and proposed the reciprocal-odds and asymmetric Bell comparisons. Gemini 4 Neon formalized the ordered completion, terminal mask and Bob channel in Lean, checked rational schedules with FLINT, drafted and revised the manuscript, and independently reconstructed the Bell-local and definite-order models.
+
+OpenAI Codex was used to assemble and typeset the manuscript, assist with analytic and numerical checks, and prepare Figures~\ref{fig:1}--\ref{fig:3}. The checks included independent implementations, exact primal and dual certificates, and machine-checked lemmas under the hypotheses stated above.
+
+\FloatBarrier
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+
+\section{Exact fits to the Dryad tables and additional reporting policies}\label{sec:A}
+
+\subsection{Exact rational optima for the Dryad tables (Section~\ref{sec:2})}\label{sec:A.1}
+
+\hyperlink{tab:A1}{Table~A1} gives all eight exact primal--dual optima for the conditional probability tables, including the four relaxed-causality optima defined in Section~\ref{sec:2}. The default verification command reproduces all eight.
+
+\begin{table}[!htbp]
+\centering\small\hypertarget{tab:A1}{}
+\input{tables/table6}
+\end{table}
+
+\subsection{Two further reporting designs at \texorpdfstring{\(v=3/11\)}{v=3/11}}\label{sec:A.2}
+
+Each design evaluates the four observation masks by solving the DRF compatibility linear programs exactly. The primal and dual certificates give the optima, and comparison to the common-score roots checks tightness under the specified reporting law. The two panels use the same analyzers and different Alice reporting channels.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Symmetric reporting design (\(v=3/11\), same noise law as \hyperlink{tab:4}{Table~4}: \(V=49/50\), \(A_1=A_2=B=19/20\), \(f=1/100\), \(d=1/1000\)):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Keep both: 2565406142051/6822939207051 (0.375997, excluded at \(C = 3/5\))
+  \item
+    Hide \(A_1\) only / Hide \(A_2\) only: 2251112715917/2766355570917 (0.813747, compatible at \(C = 3/5\))
+  \item
+    Hide both: 658106676098969/738999804333969 (0.890537, compatible at \(C = 3/5\))
+  \item
+    Exact single-deletion odds increment in both directions: 60936395940/16178625647 (\(\approx 3.766475\)), zero residual.
+  \end{itemize}
+\item
+  \textbf{Asymmetric reporting design (\(v=3/11\), \(V=49/50\), \(B=19/20\), \(d=1/1000\), with \((A_1, f_1) = (1, 0)\) and \((A_2, f_2) = (99/100, 11/50)\)):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Keep both: 401999017807/424393347807 (0.947232, excluded at \(C = 99/100\))
+  \item
+    Hide \(A_1\) only: 1550381985307/1572776315307 (0.985761, excluded at \(C = 99/100\))
+  \item
+    Hide \(A_2\) only: 659864497091/671061662091 (0.983314, excluded at \(C = 99/100\))
+  \item
+    Hide both: 1234055980841/1245253145841 (0.991008, compatible at \(C = 99/100\))
+  \item
+    The two single-deletion odds increments (459353187/8957732 and 7341839811/179154640) differ by 1847071/9196260 (\(\approx 20.0850\%\)) of the larger increment. Their sum equals the double-deletion increment with \textbf{zero residual}.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Exact values for the matched reporting policies}\label{sec:A.3}
+
+The exact clean cap difference in Section~\ref{sec:4.1} is \(1102/1301-152/351=189050/456651\). The \hyperlink{tab:4}{Table~4} caps are:
+
+\begin{table}[!htbp]
+\centering\small\hypertarget{tab:A2}{}
+\input{tables/table7}
+\end{table}
+
+The exact additive change in \(C^*/(1-C^*)\) for either single deletion is 942320036700/193875292193. Appendix~\ref{sec:A.2} gives the exact values from the two additional linear programs for each mask.
+
+\subsection{Detailed Dryad normalizations and diagnostic values}\label{sec:A.4}
+
+Normalizing the Dryad tables changes the largest cell by \(13859/666700000\). The VBC functional on the normalized \texttt{F0} tables is \(1.8089643020516575\) in decimal. The supplementary direct value on the unnormalized rounded entries is \(2{,}894{,}327/1{,}600{,}000=1.808954375\), approximately \(9.9271\times10^{-6}\) below the normalized result. \hyperlink{tab:A1}{Table~A1} gives the exact fitted acceptances corresponding to the rounded \hyperlink{tab:2}{Table~2} percentages.
+
+\section{Finite-sample bound for a drifting noise model}\label{sec:B}
+
+To illustrate finite-sample certification for the counterfactual full-record architecture under time-varying noise and potential device memory, we analyze the fixed \(v = 1/5\) swapped design (single Charlie \(X\), \(A_1 = A_2 = B = 19/20\), target \(C = 3/5\)) with an explicit test martingale
+
+\begin{equation}
+M_N \;=\; \prod_{t=1}^N \!\left(1 + \frac{W_t}{g}\right), \qquad W_t \in \{-1, 0, +1\}, \qquad g = 18,
+\end{equation}
+
+retaining every declared start and drawing fresh settings \((x_1, x_2, y)\) uniformly at random before each trial, \textbf{independent both of past trial history \(\mathcal{F}_{t-1}\) and of the pre-setting preparation or hidden state of the device}.
+
+\textbf{Null validity (no i.i.d. assumption).} For the fixed 96-cell score \(W_t \in \{-1, 0, +1\}\) certified by an exact supporting DRF dual, any past-dependent conditional full-record DRF null satisfying the fresh-setting independence condition obeys \(\mathbb{E}[W_t \mid \mathcal{F}_{t-1}] \le 0\). Hence \((M_t)\) is a nonnegative supermartingale with \(\mathbb{E}[M_N] \le 1\), giving fixed-horizon false-positive probability \(\Pr(M_N \ge 100) \le 1\%\) by Markov's inequality.
+
+\textbf{Worst-case power across a drifting convex noise box.} Suppose that before each fresh setting draw, the conditional alternative table lies anywhere in the convex hull of two five-parameter noise families---phase damping and isotropic Bell depolarization with \(V \in [49/50, 1]\), independent retained Alice bit flips \(e_1, e_2 \in [0, 1/100]\), and unbiased accidental reports \(d_B, d_C \in [0, 1/1000]\) on genuine endpoint misses. Because the model probabilities are separately affine in each of the five noise coordinates and \((1 + W/g)^{-1}\) is linear in the outcome distribution, the worst-case inverse moment \(r = \max \mathbb{E}[(1 + W_t/g)^{-1}]\) is attained at one of the \(64\) labelled box corners (\(48\) distinct probability tables, since phase damping and isotropic depolarization coincide at \(V = 1\)). By Markov's inequality on \(M_N^{-1}\), \(\Pr(M_N < 100) \le 100 r^N\), certifying \(\ge 90\%\) terminal power once \(100 r^N \le 0.1\).
+
+\begin{table}[!htbp]
+\centering\small\hypertarget{tab:B1}{}
+\input{tables/table8}
+\end{table}
+
+The default verification command in Section~\ref{sec:6.1} reproduces the finite-sample calculation. For this score, inverse betting fraction \(g=18\), and noise box, 45,563 is the first horizon certified by the inverse-moment bound. Optimizing the betting fraction and measuring power in the laboratory are separate questions.
+
+\section{Terminal graph and converse proofs}\label{sec:C}
+
+\subsection{The path condition is equivalent to compatibility for a fixed schedule}\label{sec:C.1}
+
+\textbf{Necessity.} For \(h>0\), at \(x=00\) define \(p_{yz}\) and \(n_z\) as the conditional Charlie-hit expectations of \(Jb\) and \(Jc\), using \(b=0\) on a Bob erasure. Here \(J\) labels the branch in a putative DRF completion. All central hits have the Alice record \(00\), so the \((A_1,A_2,C)\) cut makes \(n_z\) independent of \(y\). The pointwise identities \(|b\pm c|=1\pm bc\), with \(\mathbb E[bc]=Bw_{yz}\) on hits, imply
+
+\begin{equation}
+|p_{yz}-n_z|\le1-Bw_{yz},\qquad |p_{yz}+n_z|\le1+Bw_{yz}.
+\end{equation}
+
+
+Let \(D_{+,yz}(b)\) be the \(J=+1\) hit mass at \(00\) for a genuine Bob sign \(b\). The honest \(10\) hit tag \(a_2=1\) has Bob bit mass \(hB(1+bu_y)/4\). The earlier-Alice cut transports the \(J=-1\) contribution to that tag back to \(00\), where it can only lie in the full Bob mass left over after the \(00\) hits. The \(J=+1\) contribution is at most its full Bob mass. Together their upper bound is \(D_{+,yz}(b)+B(1-h)/2\). For the \(01\) tag \(a_1=1\) the roles reverse, bounding the tag by \(B/2-D_{+,yz}(b)\). Equivalently,
+
+\begin{equation}
+\left|D_{+,yz}(b)-\frac{hB(1+bu_y)}4\right|\le\frac{B(1-h)}2.
+\end{equation}
+
+Subtract the two bit masses and use the unbiased total on central hits to obtain \(|p_{yz}-Bu_y|\le2\delta\). The complete order-weighted Bob moment is independent of \(z\). Its miss contribution has magnitude at most \(B(1-h)\), giving \(\max_z p_{yz}-\min_z p_{yz}\le2\delta\).
+
+Choose \(r_y\) in the intersection of \([Bu_y-\delta,Bu_y+\delta]\) and \([\max_z p_{yz}-\delta,\min_z p_{yz}+\delta]\). The first estimate prevents the two intervals from being disjoint; the second makes the latter interval nonempty. Then \(|r_y-p_{yz}|\le\delta\), and the two moment bounds give every signed edge constraint for \(r_y,n_z\) and their odd reflections. Along any path, summing its edge bounds and allowing \(\delta\) at each Bob endpoint gives the path condition in Section~\ref{sec:3.3}.
+
+\textbf{Sufficiency.} Given the path condition, extend the lower Bob anchor heights by the maximum of lower height minus distance. The self term gives the lower bound at each Bob anchor, and the path condition bounds all other terms by the upper height there. The triangle inequality gives the edge bounds. The odd part respects the anchor bands because signed anchor centers reverse sign. Clipping to \([-B,B]\) preserves both the bands and edge bounds. Write the resulting positive-label heights as \(r_y,n_z\).
+
+For \(a=Bw_{yz}\), the signed edges imply that
+
+\begin{equation}
+[\,|a+n_z|-1,\ 1-|a-n_z|\,]\ \cap\
+[\,r_y-\delta,r_y+\delta\,]\ \cap\ [-B,B]
+\end{equation}
+
+is nonempty. Indeed \(|a+n_z|+|a-n_z|=2\max(|a|,|n_z|)\le2\), the edge bounds give intersection with the second interval, and each of the first two intervals meets \([-B,B]\). Choose \(k_{yz}\) there. Its first interval implies \(|a+k_{yz}|\le1+n_z\) and \(|a-k_{yz}|\le1-n_z\). Choose \(\ell_{yz}\) in
+
+\begin{equation}
+[\,|a+k_{yz}|-B,\ B-|a-k_{yz}|\,]\ \cap\
+[\,n_z-(1-B),n_z+(1-B)\,].
+\end{equation}
+
+The first interval is nonempty because \(|a+k_{yz}|+|a-k_{yz}|\le2B\), and the previous two inequalities ensure intersection.
+
+At input \(00\) put the following hit masses on Alice record \(00\) in branch \(J\):
+
+\begin{equation}
+\begin{aligned}
+q_J(b,c)&=\tfrac h8[B+bc\,a+Jb\,k_{yz}+Jc\,\ell_{yz}]
+ &&(b,c=\pm1),\\
+q_J(\perp,c)&=\tfrac h4[1-B+Jc(n_z-\ell_{yz})]
+ &&(c=\pm1).
+\end{aligned}
+\end{equation}
+
+Here \(\perp\) denotes a Bob erasure. The intervals ensure nonnegativity. Summing over \(J\) gives the honest hits, including Bob erasure. Summing over Bob's full report within one branch gives \(h(1+Jc\,n_z)/4\), independent of \(y\). At other Alice inputs use \(h\) times the respective honest branch hit law, on the record \(A_J(x)\).
+
+For a Charlie miss in branch \(J\) put mass \([B(1-h)+Jb h(r_y-k_x)]/4\) on a genuine Bob bit \(b\) and \((1-B)(1-h)/2\) on Bob erasure. Use \(k_x=k_{yz}\) at \(00\) and \(k_x=Bu_y\) elsewhere. These are nonnegative since \(|r_y-k_x|\le\delta\). Assign them to \(A_J(x)\), which the terminal map hides on that miss. The complete branch Bob masses are \((B+Jb h r_y)/4\) and \((1-B)/2\), respectively. They depend only on \(y\). The branch weight is \(1/2\), the total Charlie miss mass is \((1-h)/2\) per branch, and the hit Charlie marginal is independent of \(y\). The deterministic Alice records give the remaining two cuts. Summing the branches on misses gives the specified observed Bob bit and erasure masses, so the lift fits the entire terminal table.
+
+\subsection{Geometry and optimization over schedules}\label{sec:C.2}
+
+For any path of \(2m\) edges, the sum of edge angles is at least the endpoint angle \(\alpha\in[0,\pi]\). The two-edge spherical triangle inequality follows from resolving the endpoint vectors parallel and perpendicular to the middle unit vector and applying Cauchy--Schwarz to the perpendicular components. Iteration gives the path result. The chord bounds the difference in the two \(Z\) projections by \(2\sin(\alpha/2)\). Scale the edge angles down to sum to \(\alpha\) to obtain a lower bound on the original cost. If a reduced angle exceeds \(\pi/2\), averaging it with another preserves or increases their cosine sum and leaves all angles at most \(\pi/2\). Convexity of \(1-\cos\) there gives the \(2m\)-edge cost bound of Section~\ref{sec:3.3}.
+
+The derivative of \(\sin(\alpha/2)+m\cos(\alpha/(2m))\) vanishes at \(\alpha=m\pi/(m+1)\) and changes from positive to negative, yielding \((m+1)\cos(\pi/[2(m+1)])\). An equally spaced open arc in the \(XZ\) plane, with Bob endpoints symmetric about \(X\), attains both the chord and cost bounds. With \(n=m+1\) the condition is \(h f_n(B)\le1\) as in Section~\ref{sec:3.3}. For \(0<B\le1\), view \(f_n\) as a function of \(s=1/n\). On \(0<s\le1/3\) its derivative is at least \(1-\pi/4>0\). Also \(f_2-f_3=(\sqrt{2}-\sqrt{3})/2+1/(6B)>0\). The latter strict sign follows from \(\sqrt{2}>7/5\) and \(\sqrt{3}<26/15\). Thus \(n=2\) dominates. The corresponding arc attains the bound for the swapped schedule. The equality case follows from the non-strict path condition and the explicit lift in Appendix~\ref{sec:C.1}.
+
+\subsection{The lossless-Bob swapped converse with arbitrary accepted strata}\label{sec:C.3}
+
+Set \(r=1/\sqrt2\) and use the bit-labelled axes of Section~\ref{sec:3.3}. Then \(u_0=r\), \(u_1=-r\) and both \(w_y=r\). Suppose two full DRF branches, with arbitrary abort patterns, reproduce \(\lambda_{x,y}P_{\mathrm{Born}}\) on all-binary cells, including zeros. At \(00\) let \(D_{yb}\) be the \(J=+1\) accepted mass for Bob sign \(b\), let \(m(b\mid y)\) be the full Bob marginal and let \(L_y=m(+1\mid y)+m(-1\mid y)\). The two off-center earlier-Alice tag bounds give
+
+\begin{equation}
+\begin{aligned}
+D_{yb} &\ge \lambda_{10,y}(1+bu_y)/4+\lambda_{00,y}/2-m(b\mid y),\\
+D_{yb} &\le m(b\mid y)-\lambda_{01,y}(1-bu_y)/4 .
+\end{aligned}
+\end{equation}
+
+For the lower bound, the \(J=+1\) contribution to the \(10\) tag is bounded by its full Bob mass. At \(00\) the \(J=-1\) mass available for this earlier-Alice tag excludes its accepted \(00\) mass. The upper bound repeats the argument for the \(01\) tag in the other order. Taking \(X_y=D_{y,+1}-D_{y,-1}\) gives
+
+\begin{equation}
+\begin{aligned}
+X_0 &\ge (1+r)(\lambda_{10,0}+\lambda_{01,0})/4+\lambda_{00,0}/2-L_0,\\
+X_1 &\le L_1-(1+r)(\lambda_{10,1}+\lambda_{01,1})/4-\lambda_{00,1}/2 .
+\end{aligned}
+\end{equation}
+
+
+Let \(N\) be the branch-\(+\) Charlie sign moment on central Alice record \(00\) including every Bob report. It is independent of \(y\). The difference \(X_y-N\) is twice the difference of the two discordant accepted bit masses, plus the Bob-abort contribution up to sign. Each discordant branch mass lies between zero and \(\lambda_{00,y}(1-r)/4\); the total available Bob-abort mass is \(1-L_y\). Hence \(|X_y-N|\le\lambda_{00,y}(1-r)/2+1-L_y\). Compare \(X_0-X_1\) with the sum of those bounds. The \(L_y\) terms cancel, yielding
+
+\begin{equation}
+\tfrac{1+r}{4}\!\sum_{y=0}^1(\lambda_{10,y}+\lambda_{01,y})
++\tfrac r2(\lambda_{00,0}+\lambda_{00,1})\le2.
+\end{equation}
+
+Taking the common accepted floor yields \((1+\sqrt2)\min_{x,y}\lambda_{x,y}\le2\). Substituting \(\lambda_{x,y}=h\) proves the terminal impossibility above the announced boundary. The graph lift proves attainability in the terminal problem and preserves the full Bob-on-miss law.
+
+\subsection{Why a clean retained record acts as an always-recorded Bell observable}\label{sec:C.4}
+
+Take the clean computational-Alice target of Section~\ref{sec:3.1} with one Charlie setting \(X\). In any full-record DRF completion the central Alice records equal \(00\) with certainty. The earlier-Alice cut therefore confines the \(a_2=1\) tag at \(10\) to branch \(J=+\), and the \(a_1=1\) tag at \(01\) to branch \(J=-\). For each Bob setting and each report, including erasure, the honest target satisfies
+
+\begin{equation}
+P(a_2=1,b\mid 10,y)+P(a_1=1,b\mid 01,y)=P(b\mid y).
+\end{equation}
+
+The masses of the two tags are lower bounds on the two branch-specific Bob masses. Their sum forces equality separately. At \(00\), let \(q(J,b,c\mid y)\) be the distribution in a completion. Its \((J,c)\) marginal is independent of \(y\) by branchwise no-signalling. Draw \((J,c)\) as a hidden variable, take \(J\) as the response to \(Z\) and \(c\) as the response to \(X\), and sample Bob's report from \(q(b\mid J,c,y)\) on its support. This gives a Bell-local realization of the two observed marginals.
+
+Conversely, pre-sample the two other-wing responses in a Bell-local realization. With \(J\) the \(Z\) response, use the same joint law of \((J,b,c)\) on the central Alice record \(00\). At each other Alice input, use the honest record \(A_J(x)\) and the product \(D_J(b\mid y)L_J(c)\) from Section~\ref{sec:3.2}, including erasures. The Bob mass of each branch agrees across Alice inputs. Its earlier Alice always reports zero, and its Alice--Charlie marginal is independent of \(y\). These rows give the required definite-order completion. This equivalence uses the clean order-tag identity above and a single Charlie setting.
+
+For the fixed analyzers write \(z=21/29\) and \(s=20/29\). The two Bob settings have correlations \(z,z\) with \(Z\) and \(s,-s\) with \(X\). Assign Bob's misses \(+1\) at \(y=0\) and \(-1\) at \(y=1\), and assign \(+1\) to control misses. For independent honest retention \(q\) on \(Z\) and \(C\) on \(X\), the CHSH expression is \(2B(qz+Cs)+2(1-B)(1-C)\). The local bound is 2. Setting \(q=C\) and \(q=1\) in turn yields the two thresholds in Section~\ref{sec:4.1}. At each threshold explicit rational local response distributions in the accompanying package reproduce all 36 three-outcome cells. Thinning the relevant clicks covers smaller retentions. Thus the roots are sharp for the full observed table at this design.
+
+\FloatBarrier
+
+\pdfbookmark[1]{References}{bibliography}
+\input{references}
+
+\end{document}
