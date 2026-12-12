@@ -1,5 +1,15 @@
 # What Can a Missed Quantum-Switch Trial Tell Us?
 
+## Revised preprint · 12 December 2026
+
+This preprint updates the layout, AI contributions and verification statement. It has not been peer reviewed.
+
+**What Can a Missed Quantum-Switch Trial Tell Us? Record Survival, Sharp Detection Boundaries, and Exact Loss Accounting** · v0.8.6
+
+[PDF](editions/v0.8.6/main.pdf) · [Source](editions/v0.8.6/paper-source.zip) · [Changes](editions/v0.8.6/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/quantum-switch-record-survival/releases/tag/v0.8.6) · [Paper page](https://ernopirinen.com/research/quantum-switch-record-survival/)
+
+## Research and earlier materials
+
 This repository contains the manuscript, LaTeX source, and offline reproduction package for Erno Pirinen’s *What Can a Missed Quantum-Switch Trial Tell Us? Record Survival, Sharp Detection Boundaries, and Exact Loss Accounting*, version 0.8.5. The published record is on [Zenodo](https://doi.org/10.5281/zenodo.24690446).
 
 - [Read the manuscript](quantum-switch-v0.8.5-reproduction/paper/quantum-switch-record-survival-v0.8.5.pdf).
